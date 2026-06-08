@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paperclip UI - Production-grade React component library with full accessibility and dark mode support.">
+    <meta name="theme-color" content="#007acc">
+    <title>Paperclip UI - Component Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #007acc;
+            --color-primary-dark: #0f88d9;
+            --color-secondary: #6c757d;
+            --color-success: #28a745;
+            --color-error: #dc3545;
+            --color-warning: #ffc107;
+            --color-info: #17a2b8;
+            --color-background: #ffffff;
+            --color-surface: #f8f9fa;
+            --color-text: #212529;
+            --color-border: #dee2e6;
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --border-radius: 4px;
+            --transition-duration: 200ms;
+        }
+
+        [data-theme='dark'] {
+            --color-primary: #0f88d9;
+            --color-primary-dark: #0078c1;
+            --color-background: #1e1e1e;
+            --color-surface: #2d2d2d;
+            --color-text: #ffffff;
+            --color-border: #3e3e3e;
+        }
+
+        html, body {
+            font-family: var(--font-primary);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background var(--transition-duration);
+            font-family: var(--font-primary);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0;
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            height: 50px;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: background var(--transition-duration);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item:hover {
+            background: var(--color-border);
+        }
+
+        .nav-item.active {
+            border-bottom: 3px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            border: none;
+            font-family: var(--font-primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-duration);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-surface);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-duration);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .feature-card p {
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Components Grid */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .component-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition-duration);
+            cursor: pointer;
+        }
+
+        .component-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-primary);
+        }
+
+        .component-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .component-card p {
+            font-size: 0.85rem;
+            color: var(--color-secondary);
+        }
+
+        .component-badge {
+            display: inline-block;
+            background: var(--color-success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--color-text);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            margin: 1.5rem 0;
+            gap: 1rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--color-secondary);
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-duration);
+        }
+
+        .tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Section */
+        section {
+            margin: 3rem 0;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--color-secondary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition-duration);
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .components-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">📎 Paperclip UI</div>
+            <div class="header-controls">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <div class="nav-item active" onclick="switchTab('overview')">Overview</div>
+            <div class="nav-item" onclick="switchTab('components')">Components</div>
+            <div class="nav-item" onclick="switchTab('installation')">Installation</div>
+            <div class="nav-item" onclick="switchTab('theming')">Theming</div>
+            <div class="nav-item" onclick="switchTab('accessibility')">Accessibility</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Overview Tab -->
+        <section id="overview" class="tab-content active">
+            <div class="hero">
+                <h1>Production-Grade React Components</h1>
+                <p>A comprehensive component library built with TypeScript, fully accessible (WCAG 2.1 AA), responsive, and with built-in dark mode support.</p>
+                <div class="cta-buttons">
+                    <a href="#installation" class="btn btn-primary">Get Started</a>
+                    <a href="#components" class="btn btn-secondary">View Components</a>
+                </div>
+            </div>
+
+            <section>
+                <h2>Why Paperclip UI?</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">♿</div>
+                        <h3>Fully Accessible</h3>
+                        <p>WCAG 2.1 Level AA certified with complete keyboard navigation and screen reader support.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Dark Mode Built-in</h3>
+                        <p>Automatic dark mode support with CSS variables for easy customization.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Responsive Design</h3>
+                        <p>Mobile-first design that looks great on all screen sizes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Type Safe</h3>
+                        <p>100% TypeScript with full type safety and IntelliSense support.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3>Lightweight</h3>
+                        <p>Only 30-40KB gzipped. Optimized for performance.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Well Documented</h3>
+                        <p>Comprehensive documentation with examples and API reference.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Components Tab -->
+        <section id="components" class="tab-content hidden">
+            <h2>Components</h2>
+
+            <h3 style="margin-top: 2rem;">Core Components</h3>
+            <div class="components-grid">
+                <div class="component-card">
+                    <h3>Button</h3>
+                    <p>Primary action component with multiple variants and sizes</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Input</h3>
+                    <p>Text input with validation and error states</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Card</h3>
+                    <p>Container for content grouping with flexible layout</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Modal</h3>
+                    <p>Dialog overlay with focus management</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Select</h3>
+                    <p>Dropdown selector with search support</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Checkbox</h3>
+                    <p>Multi-select control with indeterminate state</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Radio</h3>
+                    <p>Single-select control with keyboard navigation</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Switch</h3>
+                    <p>Toggle control with smooth transitions</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Notification</h3>
+                    <p>Toast/alert messages with auto-dismiss</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Composite Components</h3>
+            <div class="components-grid">
+                <div class="component-card">
+                    <h3>Form</h3>
+                    <p>Complete form handling with validation</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Toolbar</h3>
+                    <p>Navigation and action groups</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Navigation</h3>
+                    <p>Menu and breadcrumb support</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+                <div class="component-card">
+                    <h3>Dialog</h3>
+                    <p>Complex modal composition</p>
+                    <div class="component-badge">Ready</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Installation Tab -->
+        <section id="installation" class="tab-content hidden">
+            <h2>Installation</h2>
+
+            <h3>Using npm</h3>
+            <div class="code-block">
+                <code>npm install @paperclip/ui</code>
+            </div>
+
+            <h3>Using yarn</h3>
+            <div class="code-block">
+                <code>yarn add @paperclip/ui</code>
+            </div>
+
+            <h3>Using pnpm</h3>
+            <div class="code-block">
+                <code>pnpm add @paperclip/ui</code>
+            </div>
+
+            <h3>Quick Start</h3>
+            <div class="code-block">
+                <code>import { Button } from '@paperclip/ui';<br><br>export function App() {<br>&nbsp;&nbsp;return &lt;Button variant="primary"&gt;Click me&lt;/Button&gt;;<br>}</code>
+            </div>
+
+            <h3>Requirements</h3>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li>Node.js 18+</li>
+                <li>React 18+</li>
+                <li>TypeScript 4.7+ (optional)</li>
+            </ul>
+        </section>
+
+        <!-- Theming Tab -->
+        <section id="theming" class="tab-content hidden">
+            <h2>Theming</h2>
+
+            <p>Customize Paperclip UI components using CSS variables.</p>
+
+            <h3>Dark Mode</h3>
+            <p>Dark mode is automatic based on system preferences. Override with:</p>
+            <div class="code-block">
+                <code>// Add to html element<br>&lt;html data-theme="dark"&gt;<br><br>// Or use JavaScript<br>document.documentElement.setAttribute('data-theme', 'dark');</code>
+            </div>
+
+            <h3>Custom Colors</h3>
+            <div class="code-block">
+                <code>:root {<br>&nbsp;&nbsp;--color-primary: #007acc;<br>&nbsp;&nbsp;--color-secondary: #6c757d;<br>&nbsp;&nbsp;--color-success: #28a745;<br>&nbsp;&nbsp;--color-error: #dc3545;<br>&nbsp;&nbsp;--color-warning: #ffc107;<br>&nbsp;&nbsp;--color-info: #17a2b8;<br>}</code>
+            </div>
+
+            <h3>CSS Variables Reference</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <th style="padding: 0.75rem; text-align: left;">Variable</th>
+                    <th style="padding: 0.75rem; text-align: left;">Purpose</th>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: 0.75rem;"><code>--color-primary</code></td>
+                    <td style="padding: 0.75rem;">Primary action color</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: 0.75rem;"><code>--color-background</code></td>
+                    <td style="padding: 0.75rem;">Page background</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: 0.75rem;"><code>--color-text</code></td>
+                    <td style="padding: 0.75rem;">Primary text color</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: 0.75rem;"><code>--border-radius</code></td>
+                    <td style="padding: 0.75rem;">Component border radius</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem;"><code>--transition-duration</code></td>
+                    <td style="padding: 0.75rem;">Animation duration</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Accessibility Tab -->
+        <section id="accessibility" class="tab-content hidden">
+            <h2>Accessibility</h2>
+
+            <p>Paperclip UI is built with accessibility as a first-class concern. All components meet WCAG 2.1 Level AA standards.</p>
+
+            <h3>Features</h3>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Semantic HTML:</strong> Proper HTML elements for screen reader support</li>
+                <li><strong>Keyboard Navigation:</strong> Full keyboard support in all components</li>
+                <li><strong>ARIA Labels:</strong> Proper ARIA attributes for accessibility</li>
+                <li><strong>Color Contrast:</strong> 4.5:1 minimum contrast ratio (WCAG AA)</li>
+                <li><strong>Focus Management:</strong> Visible focus indicators and trap management</li>
+                <li><strong>Screen Readers:</strong> Tested with NVDA and JAWS</li>
+            </ul>
+
+            <h3>Testing</h3>
+            <p>We recommend testing your implementations with:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Automated:</strong> axe DevTools, Lighthouse</li>
+                <li><strong>Manual:</strong> Keyboard navigation, screen reader testing</li>
+                <li><strong>User Testing:</strong> Real users with disabilities</li>
+            </ul>
+
+            <h3>Resources</h3>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><a href="https://www.w3.org/WAI/" style="color: var(--color-primary);">W3C Web Accessibility Initiative</a></li>
+                <li><a href="https://www.w3.org/WAI/WCAG21/quickref/" style="color: var(--color-primary);">WCAG 2.1 Quick Reference</a></li>
+                <li><a href="https://www.a11y-101.com/" style="color: var(--color-primary);">Accessibility 101</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://github.com/paperclip-ui/react">GitHub</a>
+                <a href="https://npmjs.com/package/@paperclip/ui">npm</a>
+                <a href="https://github.com/paperclip-ui/react/discussions">Discussions</a>
+                <a href="mailto:support@paperclip-ui.com">Email</a>
+            </div>
+            <p>© 2024 Paperclip UI. MIT License.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Mark nav item as active
+            event.target.classList.add('active');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            // Update button text
+            const btn = event.target;
+            btn.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
+        // Initialize theme from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            const btn = document.querySelector('.theme-toggle');
+            if (btn) {
+                btn.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+        });
+    </script>
+</body>
+</html>

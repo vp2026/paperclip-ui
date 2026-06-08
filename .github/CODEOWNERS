@@ -1,0 +1,22 @@
+# Paperclip UI Code Owners
+
+# Global owners
+* @paperclip-ui/maintainers
+
+# Component-specific owners
+/src/components/ @paperclip-ui/component-team
+
+# Accessibility
+/src/components/ @paperclip-ui/accessibility-team
+
+# Documentation
+/docs/ @paperclip-ui/docs-team
+/*.md @paperclip-ui/docs-team
+
+# Build and CI/CD
+/.github/ @paperclip-ui/maintainers
+/package.json @paperclip-ui/maintainers
+/tsconfig.json @paperclip-ui/maintainers
+
+# Tests
+/src/**/*.test.ts* @paperclip-ui/testing-team

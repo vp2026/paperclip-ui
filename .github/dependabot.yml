@@ -1,0 +1,47 @@
+version: 2
+updates:
+  # npm dependencies
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+    open-pull-requests-limit: 5
+    reviewers:
+      - paperclip-ui/maintainers
+    assignees:
+      - paperclip-ui/maintainers
+    labels:
+      - dependencies
+      - automated
+    commit-message:
+      prefix: 'chore'
+      prefix-scope: 'deps'
+      include: 'scope'
+    allow:
+      - dependency-type: 'direct'
+      - dependency-type: 'indirect'
+    ignore:
+      # Add packages to ignore if needed
+      # - dependency-name: 'specific-package'
+    versioning-strategy: 'auto'
+
+  # GitHub Actions
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '07:00'
+    open-pull-requests-limit: 5
+    reviewers:
+      - paperclip-ui/maintainers
+    assignees:
+      - paperclip-ui/maintainers
+    labels:
+      - ci-cd
+      - automated
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'

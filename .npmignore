@@ -1,0 +1,84 @@
+# Development files
+.gitignore
+.editorconfig
+.env*
+.nvmrc
+
+# Build and tooling
+.parcel-cache
+.vercel
+node_modules
+dist
+build
+
+# Version control
+.git
+.github
+.gitattributes
+
+# Documentation
+.storybook
+storybook-static
+docs-site.html
+bundle.html
+design-review.html
+
+# Testing
+.test.ts
+.test.tsx
+.spec.ts
+.spec.tsx
+coverage/
+.nyc_output
+jest.config.js
+vitest.config.ts
+
+# Source files (use compiled output)
+src/
+tsconfig.json
+tsconfig.app.json
+tsconfig.node.json
+vite.config.ts
+postcss.config.js
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+azure-pipelines.yml
+
+# IDEs
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+*.iml
+.DS_Store
+Thumbs.db
+
+# Development utilities
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+CHANGELOG.md
+DEVELOPMENT.md
+
+# Misc
+*.log
+*.swp
+*.swo
+*~
+.cache
+.parcel-cache
+lerna-debug.log
+
+# Files
+.npmrc
+.prettierrc
+.eslintrc*
+eslint.config.js
+prettier.config.js
+
+# Other
+LICENSE
+.CHANGELOG.md
+SECURITY.md
